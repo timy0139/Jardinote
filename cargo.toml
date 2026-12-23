@@ -1,0 +1,10 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/potager-core",
+    "crates/potager-app",
+]
+
+[workspace.package]
+edition = "2024"
+version = "0.1.0"
