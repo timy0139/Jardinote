@@ -1,0 +1,7 @@
+[package]
+name = "potager-app"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+potager-core = { path = "../potager-core" }
