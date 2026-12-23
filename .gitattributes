@@ -1,0 +1,3 @@
+#normalisation des fins de lignes
+* text=auto
+*.sh text eol=lf
