@@ -3,12 +3,12 @@
 version = 4
 
 [[package]]
-name = "potager-app"
+name = "jardinote-app"
 version = "0.1.0"
 dependencies = [
- "potager-core",
+ "jardinote-core",
 ]
 
 [[package]]
-name = "potager-core"
+name = "jardinote-core"
 version = "0.1.0"

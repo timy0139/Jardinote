@@ -4,7 +4,7 @@ set -e
 echo "-> [pre-commit] Vérification du formatage "
 cargo fmt --all -- --check
 
-echo "-> [pre-commit] Tests rapides du moteur (potager-core)"
-cargo test -p potager-core
+echo "-> [pre-commit] Tests rapides du moteur (jardinote-core)"
+cargo test -p jardinote-core
 
 echo "OK : vérifications locales passées."
