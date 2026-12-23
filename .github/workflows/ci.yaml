@@ -1,0 +1,21 @@
+name: CI
+
+on: 
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  fmt:
+    name: Format
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7  #machine virtuel github
+      - uses: dtolnay/rust-toolchain@stable  #dernière version stable de rust
+        with:
+          components: rustfmt
+      - run: cargo fmt --all -- --check
