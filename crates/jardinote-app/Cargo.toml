@@ -1,0 +1,7 @@
+[package]
+name = "jardinote-app"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+jardinote-core = { path = "../jardinote-core" }

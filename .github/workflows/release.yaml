@@ -1,0 +1,83 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  build:
+    name: Build (${{ matrix.target_name }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target_name: linux-x86_64
+            archive_name: jardinote-linux-x86_64.tar.gz
+          - os: windows-latest
+            target_name: windows-x86_64
+            archive_name: jardinote-windows-x86_64.zip
+
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Compiler en release
+        run: cargo build --release -p jardinote-app
+
+      - name: Empaqueter (Linux)
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          mkdir -p staging dist
+          cp target/release/jardinote-app staging/
+          cp README.md staging/
+          tar -czf dist/${{ matrix.archive_name }} -C staging .
+
+      - name: Empaqueter (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path staging, dist | Out-Null
+          Copy-Item target/release/jardinote-app.exe staging/
+          Copy-Item README.md staging/
+          Compress-Archive -Path staging/* -DestinationPath dist/${{ matrix.archive_name }}
+
+      - name: Téléverser l'archive
+        uses: actions/upload-artifact@v7
+        with:
+          path: dist/${{ matrix.archive_name }}
+          archive: false
+
+  publish:
+    name: Publish GitHub Release
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Télécharger l'archive Linux
+        uses: actions/download-artifact@v8
+        with:
+          name: jardinote-linux-x86_64.tar.gz
+          path: release-assets
+
+      - name: Télécharger l'archive Windows
+        uses: actions/download-artifact@v8
+        with:
+          name: jardinote-windows-x86_64.zip
+          path: release-assets
+
+      - name: Générer les sommes SHA-256
+        run: |
+          cd release-assets
+          sha256sum * > SHA256SUMS.txt
+
+      - name: Créer la GitHub Release
+        uses: softprops/action-gh-release@v3
+        with:
+          fail_on_unmatched_files: true
+          files: release-assets/*

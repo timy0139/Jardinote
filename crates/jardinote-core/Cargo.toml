@@ -1,0 +1,4 @@
+[package]
+name = "jardinote-core"
+version.workspace = true
+edition.workspace = true

@@ -1,0 +1,36 @@
+name: Fonctionnalité
+description: Nouvelle fonctionnalité liée au cahier des charges
+labels: ["feat"]
+body:
+  - type: input
+    id: ref
+    attributes:
+      label: Référence cahier des charges
+      placeholder: "Ex: F02, REC-02, Section 12"
+    validations:
+      required: true
+  - type: textarea
+    id: objectif
+    attributes:
+      label: Objectif
+      description: Ce que la fonctionnalité doit accomplir en une ou deux phrases.
+    validations:
+      required: true
+  - type: textarea
+    id: criteres
+    attributes:
+      label: Critères d'acceptation
+      value: |
+        - Étant donné ...
+        - Lorsque ...
+        - Alors ...
+    validations:
+      required: true
+  - type: checkboxes
+    id: dod
+    attributes:
+      label: Définition de fini (DoD)
+      options:
+        - label: Tests unitaires / recette écrits en TDD (si dans jardinote-core)
+        - label: cargo fmt, clippy et cargo test verts
+        - label: Documentation rustdoc mise à jour

@@ -1,0 +1,10 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/jardinote-core",
+    "crates/jardinote-app",
+]
+
+[workspace.package]
+edition = "2024"
+version = "0.1.0"
