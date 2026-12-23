@@ -1,14 +1,17 @@
+///retourne une erreur si dimension invalide
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ErreurDimension {
     NonPositive,
 }
 
+///planche de culture
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Planche {
     longueur_mm: u64,
     largeur_mm: u64,
 }
 
+///crée une planche à partir des dimensions fournis
 impl Planche {
     pub fn nouvelle(longueur_mm: i64, largeur_mm: i64) -> Result<Self, ErreurDimension> {
         if longueur_mm <= 0 || largeur_mm <= 0 {
